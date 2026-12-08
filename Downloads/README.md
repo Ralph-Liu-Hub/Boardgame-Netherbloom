@@ -1,26 +1,18 @@
-# Downloads (V5 factory files: every component, press-ready, 正體中文 and English)
+# Downloads (V6.0 print files: every component, press-ready, 正體中文 and English)
 
-Click a file, then **Download** (or "View raw"). Each zip opens on its own and starts with the production manual
-`MANUAL.pdf`: the bill of materials, stock and finish, how to print every file, and a pre-print checklist.
+Click a file, then **Download** (or "View raw"). Each language is one zip that opens on its own; the print guide for the
+printer is inside the zip and also here as a separate PDF.
 
 | File | What is in it |
 |---|---|
-| `netherbloom-factory-zh-TW-V5-part1-cards-tiles-tokens.zip` | 正體中文：卡牌（迷你牌 41 × 63：記憶牌 72、迷霧牌 56、命運之霧 60；標準牌 63 × 88：託付卡 40、結局牌 20、亡魂牌 5、稱號牌 5、幽靈牌 12，含所有牌背）、河岸板塊 37（40 × 40，正面與霧面）、指示物 61（Ø18 × 50、Ø25 × 11，正反面） |
-| `netherbloom-factory-zh-TW-V5-part2-boards-box.zip` | 正體中文：河流圖板 3 塊（256 × 124）、命運織機（262 × 138）、渡帳（262 × 190）、迷霧渡口與供應區（各 206 × 204）、盒蓋與盒底包紙及刀模圖（300 × 300 × 75、296 × 296 × 73） |
-| `netherbloom-factory-zh-TW-V5-part3-books.zip` | 正體中文：五本憶念之書（每頁 240 × 282，12 頁，騎馬釘；三章路線圖各一個跨頁，文字 14 pt 以上） |
-| `netherbloom-factory-zh-TW-V5-part4-rulebooks.zip` | 正體中文：規則書（40 頁，第 10–11 頁是遊戲準備完成的真實桌面跨頁，旁邊是編號對照表）、單人模式規則書（8 頁），210 × 280 騎馬釘；玩家輔助卡（A5 雙面） |
-| `netherbloom-factory-en-V5-part1-cards-tiles-tokens.zip` | English: cards (mini 41 × 63: Memory 72, Mist 56, Fate Mist 60; standard 63 × 88: Commission 40, ending 20, Soul 5, Mantle 5, Ghost 12, with every back), bank tiles 37 (40 × 40, front and fog side), tokens 61 (Ø18 × 50, Ø25 × 11, both sides) |
-| `netherbloom-factory-en-V5-part2-boards-box.zip` | English: river boards ×3 (256 × 124), Loom of the Fates (262 × 138), Ledger (262 × 190), Misty Landing and Supply (206 × 204 each), lid and base wraps with die lines (300 × 300 × 75, 296 × 296 × 73) |
-| `netherbloom-factory-en-V5-part3-books.zip` | English: the five Books of Remembrance (page 240 × 282, 12 pages, saddle-stitched; each chapter's route map a spread, text 14 pt or more) |
-| `netherbloom-factory-en-V5-part4-rulebooks.zip` | English: Rulebook (40 pages; pages 10–11 are a spread of the real table after set-up, numbered, with its legend beside it) and Solo Rulebook (8 pages), 210 × 280 saddle-stitched; Player Aid (A5, two sides) |
-| `netherbloom-V5-reprint-from-V3.2-zh-TW.zip` | 正體中文：已經印好 V3.2 時，玩 V5 最少要重印的部分（記憶牌、迷霧牌、命運之霧、託付卡、結局牌、3 張亡魂牌、3 張稱號牌、河岸板塊 37、指示物 8 個、河流圖板、命運織機、渡帳、憶念之書、規則書、單人規則書）。內附重印手冊 MANUAL.pdf：逐項對照 V3.2 與 V5、判定原因（新增／重印／沿用／可不印）、檔案規格與清單 |
-| `netherbloom-V5-reprint-from-V3.2-en.zip` | English: the least to print for V5 if you already own V3.2 (Memory, Mist, Fate Mist, Commission and ending cards, 3 Soul cards, 3 Mantles, 37 bank tiles, 8 tokens, river boards, Loom, Ledger, Books, Rulebook, Solo Rulebook). MANUAL.pdf is the reprint manual: V3.2 and V5 item by item, each verdict with its reason (new / reprint / keep / optional), the file spec and list |
-| `archive/` | Everything that was in Downloads before V5 (V3.0–V3.2), in six zips under 100 MB that each open on their own |
+| `netherbloom-V6-print-zh-TW.zip` | 正體中文：一套完整遊戲的印刷檔。卡牌 50 × 70（記憶牌 40、關鍵記憶 45、迷霧牌 59、結局卡 25、亡魂牌 5、稱號牌 5、難度卡 2，含所有背面）、河岸板塊 31（40 × 40，正面與霧面）、指示物 56（Ø18 × 46、Ø25 × 10，正反面）、圖板 7（河流圖板 3 塊 280 × 182、命運織機 274 × 214、渡帳 280 × 232、迷霧渡口與供應區各 220 × 200）、憶念之書 5 本（每本 4 張散頁 280 × 240）、規則書（2–4 人，28 頁）、單人模式規則書（4 頁）、玩家輔助卡（A5 雙面）、盒蓋與盒底包紙及刀模圖，以及印刷指南 |
+| `netherbloom-V6-print-guide-zh-TW.pdf` | 正體中文印刷指南：每個檔案的成品尺寸、用紙、單雙面、每套數量，以及雙面印刷時正背面怎麼對齊 |
+| `netherbloom-V6-print-en.zip` | English: the complete set. Cards 50 × 70 (memory 40, key memories 45, mist 59, endings 25, souls 5, titles 5, difficulty 2, with every back), bank tiles 31 (40 × 40, front and fog side), tokens 56 (Ø18 × 46, Ø25 × 10, both sides), boards 7 (river boards ×3 280 × 182, Loom of the Fates 274 × 214, Ledger 280 × 232, Misty Landing and Supply 220 × 200 each), five Books of Remembrance (4 loose sheets each, 280 × 240), Rulebook (2–4 players, 28 pages), Solo Rulebook (4 pages), Player Aid (A5, two sides), lid and base wraps with die lines, and the print guide |
+| `netherbloom-V6-print-guide-en.pdf` | English print guide: finished size, stock, sides and quantity of every file, and how fronts and backs line up when printed double-sided |
+| `archive/` | Earlier editions: the V5 factory and reprint zips, and everything from V3.0–V3.2 in six zips under 100 MB |
 
-Every PDF page is the finished size plus **3 mm bleed**, converted to **CMYK** (Coated FOGRA39) with a 10 mm slug holding
-crop marks, bleed marks, registration targets, a colour bar and a page label; TrimBox and BleedBox are set. Every flat
-component fits the V3.2 box (285 × 285 mm or smaller). The files are built by `print/v5` (see its README) from the same
-data as the web table and checked by `print/v5/check.py`. `SHA256SUMS.txt` lists the checksums.
-
-Still to come: the final paintings for Flower Field, Frost, Ember, Echo Rock and the Reaper. The files use the approved
-concept sketches; replace them in `print/v5/art/` and rebuild.
+Every PDF page is one item at its finished size plus **3 mm bleed**, converted to **CMYK** (Coated FOGRA39) with a 10 mm
+slug holding crop marks, bleed marks, registration targets, a colour bar and a page label; TrimBox and BleedBox are set.
+Double-sided items keep fronts and backs in two files with page n backing page n (shared card backs are in
+`cards/card-backs.pdf`). Every flat component fits the V3.2 box (285 × 285 mm or smaller). The files are built by
+`print/v6` and `print/factory/v6`. `SHA256SUMS.txt` lists the checksums.
