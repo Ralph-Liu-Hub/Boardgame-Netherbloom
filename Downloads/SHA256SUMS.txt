@@ -1,6 +1,6 @@
-3d620bb416d46c7906f21ade88df5db5bec507a5ebf3d4b57fcb1fb41935e0a1  netherbloom-V6-print-zh-TW.zip
+4cb95735e589519a4c550089d5e86a4c54daa1b15e898bd6f9cf36f9e2894870  netherbloom-V6-print-zh-TW.zip
 0f90a7a4f82f732753b1a76b92d0278153c1c4819da2a1b2474b7b60b30a6a24  netherbloom-V6-print-guide-zh-TW.pdf
-2508eba4ae09564ef739983e22b65f2f79a414ea989a6a3d08c54b17ec5b26aa  netherbloom-V6-print-en.zip
+971de9cdef335fba7bd7eac668b4ce7d69dd3cd6f07e8dbb273578244e6d5391  netherbloom-V6-print-en.zip
 f63f3f54d7c5551046c63d66358f3f76ee06a99be49b0f0c3e1b602e4d599096  netherbloom-V6-print-guide-en.pdf
 3583972f91a906e3279c602c0895917a9fa67c7117826ac161147277f29ea448  archive/netherbloom-factory-zh-TW-V5-part1-cards-tiles-tokens.zip
 c63ae9b670551170771760205c5bf80f91891b4d90508a2d49f40f054755e6dc  archive/netherbloom-factory-zh-TW-V5-part2-boards-box.zip
