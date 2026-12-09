@@ -1,7 +1,7 @@
-6a68529fdb241e0566c5126210b457edf3e62e47db5118e3ab892ef224df6218  netherbloom-V6-print-zh-TW.zip
-fda6c178f8fe61d1750ee764499384c3b6b1e7e07e3970a39efd2a3ed4c51e5c  netherbloom-V6-print-guide-zh-TW.pdf
-6a2d58093427852195ca4807f3970a40f4ad550183ad3f3a77de573bab0311ed  netherbloom-V6-print-en.zip
-b049cac3711ab7f621658901103f20f625fe80a03dc8d077ffa0464e87a5164b  netherbloom-V6-print-guide-en.pdf
+3d620bb416d46c7906f21ade88df5db5bec507a5ebf3d4b57fcb1fb41935e0a1  netherbloom-V6-print-zh-TW.zip
+0f90a7a4f82f732753b1a76b92d0278153c1c4819da2a1b2474b7b60b30a6a24  netherbloom-V6-print-guide-zh-TW.pdf
+2508eba4ae09564ef739983e22b65f2f79a414ea989a6a3d08c54b17ec5b26aa  netherbloom-V6-print-en.zip
+f63f3f54d7c5551046c63d66358f3f76ee06a99be49b0f0c3e1b602e4d599096  netherbloom-V6-print-guide-en.pdf
 3583972f91a906e3279c602c0895917a9fa67c7117826ac161147277f29ea448  archive/netherbloom-factory-zh-TW-V5-part1-cards-tiles-tokens.zip
 c63ae9b670551170771760205c5bf80f91891b4d90508a2d49f40f054755e6dc  archive/netherbloom-factory-zh-TW-V5-part2-boards-box.zip
 88f754b1a4e596109b2ac497e087a64a190020fa9d34bb860055ba4174454d59  archive/netherbloom-factory-zh-TW-V5-part3-books.zip
