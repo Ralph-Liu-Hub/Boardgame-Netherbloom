@@ -1,5 +1,7 @@
-// V5 component data for the manual table: everything that is not a memory card or a storybook page.
-// Numbers follow docs/rules/zh-TW/V5/Rulebook.md (appendices A and C).
+// V6 component data for the manual table: threads, Mist decks, bank tiles, titles, difficulties, souls and the Loom.
+// The cards with their own words (memories, key memories, endings, Mist) are in table-cards.js, the Book in table-book.js.
+import { MIST_CARDS as MC, MIST_DECKS, HARSH } from "./table-cards.js";
+export { MIST_DECKS, HARSH };
 
 export const THREADS = [
   { zh: "執念", en: "Obsession", icon: "nb-obsession", col: "#b8323a" },
@@ -14,106 +16,83 @@ export const SLOT_NAMES = {
   Feeling: { zh: "感受", en: "Feeling", icon: "nb-slot-feeling" },
 };
 
-// Mist: [key, zh, en, thread, fog strength, zh text, en text]; counts per chapter deck (淺 / 濃 / 深), set-up extras included.
-const M = (key, zh, en, th, fog, tz, te) => ({ key, zh, en, th, fog, tz, te });
-export const MIST_CARDS = {
-  rising: M("rising", "漲水", "Rising Water", 2, 1, "在亡魂前方第 2 格放 1 個黑水。", "Black Water on the 2nd space ahead."),
-  shade: M("shade", "怨念", "Shade", 0, 1, "在亡魂前方第 1 格放 1 個怨念。", "A Shade on the 1st space ahead."),
-  near: M("near", "怨念逼近", "Shade Drawn Near", 0, 1, "在亡魂所在格放 1 個怨念（左岸優先；兩岸都有時改放下一格）。", "A Shade beside the soul (left bank first; next space if both are taken)."),
-  wither: M("wither", "凋零", "Withering", 1, 1, "亡魂前方最遠的 2 朵花凋零。", "The 2 furthest Blooms ahead wither."),
-  fogret: M("fogret", "霧氣重返", "Fog Returns", 2, 2, "將亡魂前方最遠的 1 塊已翻開的空河岸板塊翻回霧面。", "The furthest revealed empty bank tile ahead turns back to fog."),
-  cold: M("cold", "寒風", "Cold Wind", 2, 1, "遺忘牌庫頂的 1 張。", "Forget the top card of the deck."),
-  parts: M("parts", "迷霧散開", "The Mist Parts", 1, 0, "沒有任何效果。", "Nothing happens."),
-  collapse: M("collapse", "崩岸", "Collapsing Bank", 0, 1, "亡魂前方最近的 1 個根被沖走，放回供應區。", "The nearest Root ahead is washed away."),
-  sever: M("sever", "迴響斷絕", "Echo Severed", 1, 1, "將迴響標記從織機上拿下，放在織機旁。", "Take the Echo marker off the Loom and put it beside the Loom."),
-  undertow: M("undertow", "暗潮回湧", "Undertow Returns", 2, 2, "亡魂退回前一格；不能後退時，遺忘牌庫頂的 1 張。", "The soul steps back one space; if it cannot, forget the top card."),
-  peel: M("peel", "記憶剝落", "Memory Peels", 1, 1, "當前頁面最新銘刻、未點亮的記憶移到遺忘堆。", "The newest unlit memory on this page is forgotten."),
-  dim: M("dim", "熄燈", "Lights Out", 1, 1, "直到下一次迷霧前，不能點亮記憶。", "No memory can be lit until the next Mist."),
-  silence: M("silence", "沉默之霧", "Mist of Silence", 1, 1, "直到下一次迷霧前，所有人不能說出任何關於手牌的事。", "Until the next Mist, nobody may say anything about their hand."),
-  current: M("current", "暗流", "Undertow", 2, 1, "在亡魂前方第 2 格放 1 個黑水；亡魂前方第 1 格的花凋零。", "Black Water on the 2nd space ahead; Blooms on the 1st space ahead wither."),
-  twin: M("twin", "雙生怨念", "Twin Shades", 0, 1, "在亡魂前方第 2 格的左岸與右岸各放 1 個怨念。", "A Shade on each bank of the 2nd space ahead."),
-  great: M("great", "大凋零", "Great Withering", 1, 1, "亡魂前方最遠的 3 朵花凋零。", "The 3 furthest Blooms ahead wither."),
-  bitter: M("bitter", "刺骨寒風", "Bitter Wind", 2, 1, "遺忘牌庫頂的 2 張。", "Forget the top 2 cards of the deck."),
-};
-export const MIST_DECKS = [   // chapter decks: [key, count]
-  [["rising", 3], ["shade", 2], ["near", 2], ["wither", 1], ["fogret", 1], ["cold", 1], ["parts", 2], ["collapse", 1]],
-  [["rising", 3], ["shade", 2], ["near", 2], ["wither", 2], ["fogret", 1], ["cold", 1], ["collapse", 1], ["sever", 1], ["undertow", 1], ["peel", 1], ["dim", 1], ["silence", 1]],
-  [["rising", 3], ["near", 2], ["wither", 1], ["cold", 1], ["sever", 1], ["undertow", 1], ["peel", 1], ["dim", 1], ["current", 1], ["twin", 1], ["great", 1], ["bitter", 1]],
-];
+// the thread printed on each Mist card's back, beside its fog strength
+const MIST_TH = { rising: 2, resent: 0, near: 0, wither: 1, fogret: 2, cold: 2, parts: 1, collapse: 0, sever: 1, back: 2, peel: 1, lights: 1, silence: 1,
+  under: 2, twin: 0, great: 1, bitter: 2, flood: 2, swarm: 0, storm: 1, karma: 2, dark: 0, blind: 0, thunder: 2, bwret: 2 };
+export const MIST_CARDS = Object.fromEntries(Object.entries(MC).map(([k, m]) => [k, { ...m, th: MIST_TH[k] }]));
 export const DECK_NAMES = [{ zh: "淺霧", en: "Pale Mist" }, { zh: "濃霧", en: "Thick Mist" }, { zh: "深霧", en: "Deep Mist" }];
-
-export const HARSH_CARDS = [
-  M("flood", "洪水暴漲", "Flood Surge", 2, 1, "在亡魂前方第 1 格與第 3 格各放 1 個黑水。", "Black Water on the 1st and 3rd spaces ahead."),
-  M("host", "怨念成群", "Shade Host", 0, 1, "在亡魂前方第 1 格的左岸與右岸各放 1 個怨念。", "A Shade on each bank of the 1st space ahead."),
-  M("storm", "凋零風暴", "Wither Storm", 1, 2, "亡魂前方第 2 格以外的所有花凋零。", "Every Bloom beyond the 2nd space ahead withers."),
-  M("karma", "業力湧現", "Karma Surge", null, 2, "每條絲線各打 1 個結。成為霧痕時算忘卻。", "One knot on each thread. As a mist scar it counts as Oblivion."),
-  M("dark", "黑風", "Dark Wind", 0, 2, "失去 2 點光；光不足 2 點時，改為承受 1 道裂痕。", "Lose 2 Light, or take a Fracture if you cannot."),
-  M("page", "河水漫過書頁", "River Over the Page", 1, 2, "當前頁面所有未點亮的記憶移到遺忘堆。", "Every unlit memory on this page is forgotten."),
-  M("gaze", "守岸人的凝視", "The Keeper's Gaze", 0, 1, "下一次翻頁時，本頁點亮數視為少 1 段；在第三章時，要完成的託付 +1。", "At the next page turn, count one lit memory fewer; in chapter 3, one more commission is needed."),
-  M("blind", "濃霧蔽眼", "Blinding Fog", 0, 2, "直到下一次迷霧前，所有稱號失效。", "No Mantle works until the next Mist."),
-  M("night", "寒夜", "Cold Night", 1, 1, "直到你的下一個回合結束前，所有人的手牌上限 −1。", "Until the end of your next turn, every hand limit is 1 lower."),
-  M("thunder", "遠方雷聲", "Distant Thunder", 2, 2, "這張先放一旁。下一次迷霧翻 2 張並全部執行（霧勢取較大的一張）。", "Set this aside. The next Mist turns 2 cards and does both (the larger fog strength)."),
-  M("bwret", "黑水回流", "Black Water Returns", 2, 1, "從盒中拿 1 個已移除的黑水放回供應區。", "Return one removed Black Water to the supply."),
-];
 export const HARSH_PER_DECK = 2;
 
 // Bank tiles: kind -> faces
 export const TILE_KINDS = {
-  fertile: { zh: "沃土", en: "Fertile", icon: "nb-fertile", tz: "放置根。", te: "Place a Root." },
-  stony: { zh: "石地", en: "Stony", icon: "nb-stony", tz: "只有「即使在石地上也可以」或織根者才能放根。", te: "Roots only with “even on Stony ground” or the Rootweaver." },
-  grave: { zh: "墳墓", en: "Grave", icon: "nb-grave", tz: "不放根，改放 1 個怨念。之後永遠不能放根。", te: "No Root: place a Shade instead. Never a Root here." },
-  spring: { zh: "記憶之泉", en: "Memory Spring", icon: "nb-memorysite", tz: "放置根，並可以把 1 張手牌銘刻到當前路線。", te: "Place a Root; you may inscribe a card from your hand." },
-  field: { zh: "花田", en: "Flower Field", icon: "nb-bloom", tz: "放置根，並立即綻放。", te: "Place a Root; it Blooms at once." },
-  frost: { zh: "寒霜", en: "Frost", icon: "nb-fog", tz: "放置根。這裡的花不會被凋零或黑水翻回根。", te: "Place a Root. Blooms here never wither or drown." },
-  ember: { zh: "餘燼", en: "Ember", icon: "nb-light", tz: "放置根，並獲得 1 點光。", te: "Place a Root and gain 1 Light." },
-  echo: { zh: "迴聲之岩", en: "Echo Rock", icon: "nb-echo", tz: "放置根，並可以把迴響移到任一條絲線。", te: "Place a Root; you may move the Echo to any thread." },
+  fertile: { zh: "沃土", en: "Fertile", icon: "nb-fertile", tz: "沒有特殊效果。", te: "No special effect." },
+  stony: { zh: "石地", en: "Stony", icon: "nb-stony", tz: "不能放置根。", te: "No roots here." },
+  spring: { zh: "記憶之泉", en: "Memory Spring", icon: "nb-memorysite", tz: "翻開時，翻開牌庫頂 1 張記憶牌壓在這個根下；已壓一張時二選一。", te: "When turned up: tuck the top memory card under this root (if one is there, keep one)." },
+  field: { zh: "花田", en: "Flower Field", icon: "nb-bloom", tz: "放置的根立即開花。不能放置怨念。", te: "A root placed here blooms at once. No resentment here." },
+  frost: { zh: "寒霜", en: "Frost", icon: "nb-fog", tz: "這裡的花不會翻回根。不能放置怨念。", te: "Flowers here never turn back into roots. No resentment here." },
+  ember: { zh: "餘燼", en: "Ember", icon: "nb-light", tz: "有花時，霧要用 2 點霧勢。黑水、迷霧牌不讓花翻回根。", te: "With a flower here, the fog needs 2 points. Black water and mist cards cannot wilt it." },
+  echo: { zh: "回聲岩", en: "Echo Rock", icon: "nb-echo", tz: "從這裡寫進書中時，迴響可以移到任一絲線。", te: "Writing from here: move the echo to any thread." },
 };
-export const TILE_POOLS = [   // [spaces, pool to draw from]; graves are added on top
-  { spaces: [2, 3, 4], graves: 0, pool: { fertile: 4, stony: 2, spring: 1, field: 1 } },
-  { spaces: [5, 6, 7, 8], graves: 1, pool: { fertile: 3, stony: 2, spring: 1, field: 1, frost: 1, ember: 1 } },
-  { spaces: [9, 10, 11, 12, 13], graves: null, pool: { fertile: 4, stony: 2, spring: 1, ember: 1, echo: 1, field: 1, frost: 1 } },
+export const TILE_POOLS = [   // each river section: its spaces and the tiles its banks are drawn from
+  { spaces: [2, 3, 4], pool: { fertile: 4, stony: 2, spring: 1, field: 1 } },
+  { spaces: [5, 6, 7, 8], pool: { fertile: 3, stony: 2, spring: 1, field: 1, frost: 1, ember: 1 } },
+  { spaces: [9, 10, 11, 12, 13], pool: { fertile: 4, stony: 2, spring: 1, ember: 1, echo: 1, field: 1, frost: 1 } },
 ];
-export const SPARE_TILES = { field: 2, fertile: 2, spring: 2 };
-export const REACHES = [{ zh: "日光蘭之路", en: "The Asphodel Road" }, { zh: "哀悼之野", en: "The Fields of Mourning" }, { zh: "忘川之岸", en: "The Banks of Lethe" }];
+// the special tiles (marked on the fog side) shuffled into a section, by player count. sp: 2 = section II's Flower
+// Field, 3 = section III's Flower Field, 4 = section III's Frost
+export const SPECIAL_TILES = [{ sp: 2, tk: "field", section: 1 }, { sp: 3, tk: "field", section: 2 }, { sp: 4, tk: "frost", section: 2 }];
+export const specialsFor = players => (players === 2 ? [2, 3] : [2, 3, 4]);
+export const SECTIONS = [{ zh: "日光蘭之路", en: "The Asphodel Road" }, { zh: "哀悼之野", en: "The Fields of Mourning" }, { zh: "忘川之岸", en: "The Banks of Lethe" }];
+export const sectionOf = sp => (sp <= 4 ? 0 : sp <= 8 ? 1 : 2);
+export const GATE_BEFORE = [5, 9, 14];   // the space each chapter's gate stands before
 
-export const MANTLES = [
-  { key: "weaver", th: 0, zh: "織根者", en: "Rootweaver", tz: "你的根可以長在石地上。你每回合第一個「放置根」的效果多放 1 個根。", te: "Your Roots grow on Stony ground. Your first Root effect each turn places 1 more." },
-  { key: "warden", th: 0, zh: "守魂者", en: "Spirit Warden", tz: "駐足：每輪一次，亡魂行動時，你可以讓亡魂留在原格，不遺忘任何牌。", te: "Stay: once a round, keep the soul where it is during its step, forgetting nothing." },
-  { key: "bringer", th: 1, zh: "引花人", en: "Bloombringer", tz: "你的每個回合結束時，可以免費使 1 個根綻放。", te: "At the end of each of your turns, one Root may Bloom for free." },
-  { key: "breaker", th: 2, zh: "破霧者", en: "Mistbreaker", tz: "看穿迷霧：每輪一次，在迷霧步驟之前，查看迷霧牌庫頂的 1 張，可以放到牌庫底。", te: "See through: once a round, before the Mist, look at the top Mist card and you may put it on the bottom." },
-  { key: "reaper", th: 2, zh: "收割者", en: "Reaper", tz: "在你的回合、第一個行動之前，查看記憶牌庫頂的 2 張，可以替換你的手牌。", te: "Before your first action, look at the top 2 memory cards and swap any of them into your hand." },
+export const TITLES = [
+  { key: "weaver", th: 0, zh: "織根者", en: "Rootweaver", tz: "你可以在石地上放置根。", te: "You may place roots on Stony." },
+  { key: "warden", th: 0, zh: "守魂者", en: "Spirit Warden", tz: "亡魂本回合不能前進時，持有者可以讓亡魂留在原格，且不需將牌庫頂的記憶牌放入遺忘堆。持有者不必是本回合的玩家。亡魂被門擋住時、「濃霧蔽眼」生效期間不能使用。", te: "When the soul cannot move this turn, the holder (on any turn) may keep it in place and forget nothing. Not when a gate stops the soul, nor during Blinding Fog." },
+  { key: "bringer", th: 1, zh: "引花人", en: "Bloombringer", tz: "你的回合結束時，讓亡魂所在格或下一格的 1 個根開花。", te: "At the end of your turn, make 1 root on the soul's space or the next space bloom." },
+  { key: "breaker", th: 2, zh: "破霧者", en: "Mistbreaker", tz: "迷霧步驟之前，查看迷霧牌庫頂的 1 張，可以把它放到牌庫底。", te: "Before the mist step, look at the top mist card; you may put it on the bottom." },
+  { key: "reaper", th: 2, zh: "收割者", en: "Reaper", tz: "你的第一個行動之前，查看記憶牌庫頂的 2 張，可以用其中 0、1 或 2 張替換你的手牌。換下的牌與沒拿的牌，以任意順序放回牌庫頂或牌庫底。", te: "Before your first action, look at the top 2 memory cards and replace 0, 1 or 2 hand cards with them. Put the returned and untaken cards on the top or bottom of the deck in any order." },
+];
+export const titleCost = t => [
+  `支付 3 朵花（國王的局 2 朵），並棄 1 張${THREADS[t.th].zh}手牌換取。每輪使用一次，用完橫放。`,
+  `Pay 3 flowers (2 with the King) and discard 1 ${THREADS[t.th].en} card to take it. Once per round; turn it sideways after use.`,
 ];
 
-export const GHOST = [
-  ...Array(3).fill({ th: 0, zh: "在最遠的空河岸扎根", en: "Root on the furthest empty bank" }),
-  ...Array(2).fill({ th: 0, zh: "在最近的空河岸扎根", en: "Root on the nearest empty bank" }),
-  ...Array(2).fill({ th: 1, zh: "使最近的根綻放", en: "The nearest Root Blooms" }),
-  ...Array(2).fill({ th: 1, zh: "使最遠的根綻放", en: "The furthest Root Blooms" }),
-  ...Array(2).fill({ th: 2, zh: "驅散最近的怨念，或排乾黑水", en: "Banish the nearest Shade, or drain Black Water" }),
-  { th: 2, zh: "不採取行動", en: "No action" },
+export const LEVELS = [
+  { zh: "簡單", en: "Easy", fog: -1, dissolve: 15, cracks: 4, bw: 4, endings: 3, wave: false,
+    lz: ["霧勢 −1", "遺忘張數上限 15 張", "裂痕數上限 4 個", "黑水標記 4 個", "關鍵記憶少取 1 朵花（至少 1）", "手牌：單人 7、2–3 人 6、4 人 5", "行動：第一章 4、之後 3；單人 5", "結局卡抽 3 選 1", "亡魂可走進兩岸有怨念的格子"],
+    le: ["Fog −1", "Forgotten limit 15 cards", "Crack limit 4", "4 black water markers", "Key memories cost 1 flower less (at least 1)", "Hand: solo 7, 2–3 players 6, 4 players 5", "Actions: 4 in chapter I, then 3; solo 5", "Draw 3 endings, choose 1", "The soul may enter a space with resentment on both banks"] },
+  { zh: "困難", en: "Hard", fog: 0, dissolve: 13, cracks: 3, bw: 3, endings: 2, wave: true,
+    lz: ["霧勢 +0", "遺忘張數上限 13 張", "裂痕數上限 3 個", "黑水標記 3 個", "關鍵記憶照卡面取花", "手牌：單人 7、2–3 人 6、4 人 5", "行動：3 個（單人 4 個）", "結局卡抽 2 選 1", "破浪標記每人 1 個"],
+    le: ["Fog +0", "Forgotten limit 13 cards", "Crack limit 3", "3 black water markers", "Key memories cost the flowers printed", "Hand: solo 7, 2–3 players 6, 4 players 5", "Actions: 3 (solo 4)", "Draw 2 endings, choose 1", "1 wave marker for each player"] },
 ];
+export const HAND = { 1: 7, 2: 6, 3: 6, 4: 5 };
+export const actionsFor = (level, players, ch) => (players === 1 ? (level === 0 ? 5 : 4) : level === 0 && ch === 0 ? 4 : 3);
 
-export const LEVELS = [   // 11/7 retune round 3 (about 60 / 50 / 40 %); 11/13: Hard takes no Fracture when engulfed, but has 5 Black Water and Fades at 11
-  { zh: "溫和", en: "Gentle", fog: 0, knots: 0, dissolve: 14, loom: 7, fractures: 5, bw: 7 },
-  { zh: "標準", en: "Standard", fog: 1, knots: 0, dissolve: 12, loom: 7, fractures: 4, bw: 6 },
-  { zh: "困難", en: "Hard", fog: 1, knots: 1, dissolve: 11, loom: 7, fractures: 3, bw: 5 },
-];
-export const SETUP_TABLE = { 1: { graves: 2, need: 1 }, 2: { graves: 1, need: 2 }, 3: { graves: 2, need: 2 }, 4: { graves: 2, need: 3 } };
-export const START_LIGHT = { child: 3, garland: 0, king: 0, bride: 1, open: 2 };
 export const SOUL_ART = { open: "soul-nameless", child: "soul-child", garland: "soul-garland", king: "soul-king", bride: "soul-bride" };
-export const SOUL_ORDER = ["child", "garland", "king", "bride", "open"];
-// English names, as in the English rulebook
-export const SOUL_EN = { child: "The Child of the Last Flame", garland: "The Garland Girl", king: "The King on the Barge", bride: "The Bride Who Stayed Below", open: "Open Crossing" };
-// Loom threshold with 0 / 1 / 2 scars: the level's base for 2-4 players, +3 solo
-export const thresholds = (level, players) => { const b = LEVELS[level].loom + (players === 1 ? 3 : 0); return [b, b - 1, b - 2]; };
-export const BACKLASH = [
-  ["亡魂所在格放 1 個怨念", "前方第 1 格兩岸各放 1 個怨念", "同第二級，再承受 1 道裂痕"],
-  ["認命（下次亡魂行動不動，遺忘 1 張）", "認命，那次共遺忘 2 張", "認命，共遺忘 3 張；霧推進 2"],
-  ["下一格放 1 個黑水", "下一格與前方第 3 格各放 1 個黑水", "同第二級，再遺忘 1 張"],
+export const SOUL_ORDER = ["open", "child", "garland", "king", "bride"];
+export const SOULS = {
+  child: { zh: "最後火光的孩子", en: "The Child of the Last Flame", rz: "照亮前路", re: "Light the Way", tz: "每章一次：亡魂本回合不能前進、而下一格有根沒有花時，讓那個根開花，亡魂照常前進。用過就把這張牌橫放，過門時轉正。",
+    te: "Once per chapter: if the soul cannot move because the next space has a root but no flower, that root blooms and the soul moves. Turn this card sideways; upright again at the next gate." },
+  garland: { zh: "花環少女", en: "The Garland Girl", rz: "送花", re: "Giving Flowers", tz: "把記憶寫進書中時，取下的花照常翻回根；之後再讓亡魂所在格或前方 1 個連得上的根開花（可以是剛翻回的那個）。",
+    te: "When you write a memory into the book, the flower you take off turns back into a root as usual; then make 1 connected root on the soul's space or ahead bloom (it may be the one that just turned back)." },
+  king: { zh: "渡船上的國王", en: "The King on the Barge", rz: "把劍還給湖", re: "Return the Sword", tz: "整局一次，亡魂行動之前（不佔行動），移除亡魂前方 2 格內所有怨念與黑水標記。支付花朵換取稱號時少付 1 朵。在某位玩家的回合中亡魂承受裂痕時，那位玩家失去稱號。",
+    te: "Once per game, before the soul acts (free), remove all resentment and black water markers within 2 spaces ahead of the soul. Titles cost 1 flower less. When the soul takes a crack during a player's turn, that player loses their title." },
+  bride: { zh: "留在冥府的新娘", en: "The Bride Who Stayed Below", rz: "不能回頭", re: "She Does Not Look Back", tz: "只能從亡魂所在格或後一格把記憶寫進書中。整局第一次亡魂不能前進而要遺忘時，改為把亡魂拉回一格，不遺忘。",
+    te: "Memories can be written into the book only from the soul's space or the space behind it. The first time the soul cannot move and would forget, pull it back 1 space instead; forget nothing." },
+  open: { zh: "無名渡河", en: "The Nameless Crossing", rz: "自己選的名字", re: "A Name of Its Own", tz: "書上的一般記憶格沒有欄位限制。亡魂通過門時，這章走哪條絲線由你們選。",
+    te: "The book's memory cells have no field restrictions. When the soul passes a gate, you choose that chapter's thread." },
+};
+
+export const KNOT_LIMIT = 7;
+export const BONUS = [
+  ["這回合下一次把記憶寫進書中時，不必取下花。", "Your next write into the book this turn keeps its flower."],
+  ["讓 1 個根開花。", "Make 1 root bloom."],
+  ["這張牌不打結，再解開 1 個結。", "This card ties no knot; untie 1 more."],
 ];
-export const BACKLASH_EN = [
-  ["Place 1 Shade on the soul's space", "Place 1 Shade on each bank of the next space ahead", "As level II, and take 1 Fracture"],
-  ["Resignation (the soul does not move on its next Soul Step; forget 1 card)", "Resignation, forgetting 2 cards that time", "Resignation, forgetting 3 cards in all; the Mist advances 2"],
-  ["Place 1 Black Water on the next space", "Place 1 Black Water on the next space and on the 3rd space ahead", "As level II, and forget 1 more card"],
+export const PENALTY = [
+  [["亡魂所在格放 1 個怨念", "1 resentment on the soul's space"], ["前方第 2 格放 1 個怨念", "1 resentment 2 spaces ahead"], ["前方第 2 格放 1 個怨念＋1 道裂痕", "1 resentment 2 spaces ahead + 1 crack"]],
+  [["亡魂下次不移動，遺忘 1 張", "The soul skips its next move; forget 1"], ["亡魂下次不移動，遺忘 2 張", "The soul skips its next move; forget 2"], ["亡魂下次不移動，遺忘 3 張，再將 2 個河岸板塊翻回霧面朝上", "The soul skips its next move; forget 3; turn 2 more bank tiles fog side up"]],
+  [["下一格放 1 個黑水", "1 black water on the next space"], ["下一格與前方第 3 格各放 1 個黑水", "1 black water on the next space and 1 on the 3rd space ahead"], ["下一格與前方第 3 格各放 1 個黑水＋遺忘 1 張", "1 black water on the next space and 1 on the 3rd space ahead + forget 1"]],
 ];
-export const TURN_TABLE = [0, 3, 6, 9];
+export const REWARDS = [["從河上移除 2 個黑水標記", "Remove 2 black water markers from the river"], ["在命運織機上解開共 6 個結", "Untie 6 knots in total on the Loom"], ["從遺忘堆移除 3 張，放回盒中", "Remove 3 cards from the forgotten pile to the box"]];

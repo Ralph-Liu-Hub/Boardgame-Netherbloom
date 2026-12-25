@@ -10,7 +10,7 @@ const BASE = process.env.BASE || "http://localhost:8765";
   const mk = async (name, user) => {
     const ctx = await browser.newContext({ viewport: { width: 1400, height: 860 }, permissions: ["microphone"] });
     await ctx.route(/unpkg\.com\/peerjs/, r => r.fulfill({ path: require.resolve("peerjs/dist/peerjs.min.js"), contentType: "application/javascript" }));
-    await ctx.addInitScript(() => {
+    await ctx.addInitScript(PEER_PORT => {
       let real;
       Object.defineProperty(window, "Peer", {
         configurable: true,
@@ -19,14 +19,14 @@ const BASE = process.env.BASE || "http://localhost:8765";
           real = class extends P {
             constructor(id, opts) {
               if (typeof id === "object") { opts = id; id = undefined; }
-              const o = { ...(opts || {}), host: "127.0.0.1", port: 9000, path: "/", secure: false };
+              const o = { ...(opts || {}), host: "127.0.0.1", port: PEER_PORT, path: "/", secure: false };
               o.config = { iceServers: [] };
               id === undefined ? super(o) : super(id, o);
             }
           };
         },
       });
-    });
+    }, +process.env.PEER_PORT || 9000);
     const p = await ctx.newPage();
     p.on("pageerror", e => problems.push(name + " pageerror " + e.message));
     p.on("dialog", d => d.accept());

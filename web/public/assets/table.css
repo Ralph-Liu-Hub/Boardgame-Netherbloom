@@ -1,4 +1,4 @@
-/* Netherbloom V5 manual table */
+/* Netherbloom manual table */
 :root {
   --ink: #0e0c11; --ink2: #17141b; --ash: #2a2530; --line: #3a3340; --bone: #e6d3a3; --paper: #f2e8d5; --mist: #9a948c;
   --crimson: #b8323a; --cyan: #5fb3b8; --gold: #c9a45c; --water: #121c24;
@@ -559,3 +559,66 @@ mark.rqm.cur { background: #f2b84f; color: #1b1813; box-shadow: 0 0 0 2px rgba(2
 .node.turn .nkind small { display: block; font-size: 13px; font-weight: 400; color: #bfe3e5; margin-top: 6px; letter-spacing: 0; }
 .tk.trait.deep { background: #3b2e1c; color: #e3c48f; border-radius: 10px; } .tk.trait.spread { background: #7a1f2b; color: #ffd6d0; border-radius: 10px; }
 .board.landing .rowlab { position: absolute; font-size: 15px; color: var(--bone); letter-spacing: 2px; border-bottom: 1px solid rgba(201, 164, 92, .35); width: 960px; padding-bottom: 2px; }
+
+/* ------------------------------------------------------------------ the V6 components */
+.piece.card { font-size: 12px; line-height: 1.28; }
+.piece.big.card { font-size: 16px; line-height: 1.5; width: 300px; height: auto; min-height: 400px; }
+.piece.big .c-band.small { font-size: 14px; }
+.card .c-forget { display: flex; align-items: center; gap: 3px; margin-top: 3px; padding-top: 2px; border-top: 1px dotted rgba(0, 0, 0, .3); font-weight: 700; color: #1f5f63; font-size: .92em; }
+.card.ending { background: #e9e0d0; } .card.lvlc { background: #cfd2d2; }
+.card .c-lines { margin: 2px 0 0; padding-left: 1em; font-size: 10px; line-height: 1.22; } .piece.big .c-lines { font-size: 16px; line-height: 1.6; }
+.card .keymark { color: #8a6412; border-color: #b88a2c; white-space: nowrap; }
+.card.key { box-shadow: 0 0 0 2px var(--gold), 0 2px 6px rgba(0, 0, 0, .5); }
+.fback { font-size: 11.5px; line-height: 1.3; justify-content: flex-start; padding: 8px 7px; text-align: left; }
+.fback b { font-family: var(--serif); font-size: 13.5px; color: var(--paper); } .fback small { font-size: 10px; }
+.piece.big .fback { font-size: 17px; line-height: 1.55; padding: 18px; gap: 10px; } .piece.big .fback b { font-size: 24px; } .piece.big .fback small { font-size: 14px; }
+.gback { text-align: center; line-height: 1.5; }
+.tile.fogside.special { box-shadow: inset 0 0 0 2px rgba(201, 164, 92, .75); } .tile.fogside small { color: var(--gold); }
+
+/* a memory planted under a bank tile: only its outer strip is read */
+.card.tucked { background: #efe4cd; padding: 0; border-radius: 7px; }
+.card.tucked .tstrip { position: absolute; left: 0; right: 0; height: 34px; padding: 2px 4px; display: flex; align-items: center; gap: 2px; font-size: 10px; line-height: 1.1; overflow: hidden; color: #2a211a; }
+.card.tucked.up .tstrip { top: 0; } .card.tucked.down .tstrip { bottom: 0; }
+.card.tucked .tstrip .ic { flex: none; width: 13px; height: 13px; } .card.tucked .tstrip span { flex: 1; overflow: hidden; max-height: 33px; }
+.card.tucked.th0 { background: #ecd0c8; } .card.tucked.th1 { background: #f1e4bf; } .card.tucked.th2 { background: #cde2e2; }
+.card.tucked.key { box-shadow: 0 0 0 2px var(--gold); }
+
+/* the river: gates, and fog on space 1 */
+.rgate { position: absolute; border: 2px solid #8d7a55; border-radius: 14px 14px 4px 4px; background: linear-gradient(180deg, #2a2119, #120d0b); box-shadow: 0 3px 8px #000, inset 0 0 8px rgba(0, 0, 0, .7); display: flex; align-items: center; justify-content: center; z-index: 1; }
+.rgate span { writing-mode: vertical-rl; font-family: var(--serif); font-size: 13px; color: #e9d9b4; letter-spacing: 2px; white-space: nowrap; }
+.rgate.open { background: linear-gradient(180deg, rgba(242, 184, 79, .4), rgba(242, 184, 79, .08)); border-color: var(--gold); box-shadow: 0 0 14px rgba(242, 184, 79, .5); }
+.bankslot.fogged { background: repeating-linear-gradient(135deg, #4b4f55 0 6px, #42464c 6px 12px); }
+.tk.fogm { box-shadow: 0 0 0 3px rgba(232, 236, 239, .35), 0 0 16px rgba(220, 228, 235, .75); }
+.tk.stuckm { background: #5b1d24; color: #ffd6d0; }
+
+/* the Loom, Ledger and Misty Landing */
+.loom .lbonus { position: absolute; font-size: 13px; line-height: 1.3; color: var(--paper); } .loom .lbonus b { color: var(--gold); margin-right: 4px; }
+.loom .blash { font-size: 12.5px; line-height: 1.32; } .loom .blash i { font-style: normal; color: var(--gold); font-size: 11.5px; }
+#tt-world[data-ch="0"] .pen0, #tt-world[data-ch="1"] .pen1, #tt-world[data-ch="2"] .pen2 { color: #fff1cf; font-weight: 600; background: rgba(184, 50, 58, .28); border-radius: 4px; }
+.cell.off { opacity: .25; } .ledger .fcell { cursor: default; } .cell.stuckc { border-color: var(--crimson); font-size: 16px; color: #ffb3b8; }
+.ledger .cell.lim, .loom .cell.lim { border: 2px solid var(--crimson); color: #ffb3b8; font-weight: 700; }
+.effnote { position: absolute; font-size: 14px; line-height: 1.45; color: #ffd9a8; } .effnote div { border-left: 3px solid var(--crimson); padding: 2px 0 2px 8px; margin-bottom: 8px; background: rgba(120, 20, 28, .25); }
+.board.landing .rowlab { width: 60px; border: none; }
+
+/* the Book */
+.bookp { background-size: cover, cover; background-position: center; }
+.bopen { position: absolute; font-size: 21px; line-height: 1.6; color: var(--paper); } .bopen p { margin: 0; } .bopen .dim { opacity: .62; font-size: 17px; line-height: 1.4; }
+.bcol { position: absolute; font-size: 21px; line-height: 1.45; overflow: auto; color: var(--paper); } .bcol p { margin: 0 0 9px; }
+.bcol .scene { font-style: italic; color: #d8ccb5; } .bcol .bq { color: var(--gold); margin-top: 4px; } .bcol .gatep { margin-top: 26px; }
+.bcol .bline { padding-left: 9px; border-left: 2px solid rgba(201, 164, 92, .5); } .bcol .bline.dim { opacity: .42; } .bcol .bline.on { border-left: 4px solid var(--gold); background: rgba(201, 164, 92, .13); color: #fff6e2; }
+.bcol .fld, .tht { font-size: 17px; margin-right: 6px; white-space: nowrap; } .bcol .fld { color: var(--bone); } .bcol .filled { color: #ffe3a6; }
+.blank { display: inline-block; width: 4em; border-bottom: 1.5px solid currentColor; }
+.bookp .slotlab { font-size: 18px; color: var(--bone); } .slotbox.gold { border-color: var(--gold); color: var(--gold); font-size: 30px; }
+.thpick { font-size: 13px; font-family: var(--sans); } .thpick button { font-size: 12px; padding: 2px 8px; margin-left: 4px; } .thpick button.on { background: #3b2f1c; border-color: currentColor; }
+.thnow { font-size: 13px; font-family: var(--sans); }
+
+/* the bar: whose turn it is, and settling it */
+.seat.turn { border-color: #b98a3c; background: #33270f; } .seat.turn .ic { color: var(--gold); margin-right: 3px; }
+.endturn { background: #4b3813; border-color: var(--gold); color: #fff1cf; font-weight: 600; }
+.askbody { font-size: 15px; line-height: 1.6; max-width: 62ch; } .askrow button { text-align: left; line-height: 1.4; padding: 8px 12px; } .askbody .cond { margin: 4px 0; }
+.storyread { max-width: 62ch; font-family: var(--serif); font-size: 16px; line-height: 1.8; } .storyread .filled { color: #ffe3a6; }
+.mbox h4 { font-family: var(--serif); color: var(--gold); margin: 14px 0 4px; }
+.piece .c-top .ic, .loom .ic { flex: none; }
+.card .c-top b { min-width: 0; overflow-wrap: anywhere; }
+html[lang="en"] .card:not(.big) .c-top { font-size: 13.5px; } html[lang="en"] .card:not(.big) { font-size: 11.2px; line-height: 1.22; } html[lang="en"] .card:not(.big) .c-slot { font-size: 11px; } html[lang="en"] .card:not(.big) .c-band.small { font-size: 9.8px; }
+.bcol.dense { font-size: 14.5px; line-height: 1.32; } .bcol.dense p { margin-bottom: 5px; } .bcol.dense .fld, .bcol.dense .tht { font-size: 13px; }

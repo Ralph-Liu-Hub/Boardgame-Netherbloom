@@ -10,7 +10,7 @@ const BASE = process.env.BASE || "http://localhost:8765";
   const mk = async (name, user) => {
     const ctx = await browser.newContext({ viewport: { width: 1400, height: 860 }, permissions: ["microphone"] });
     await ctx.route(/unpkg\.com\/peerjs/, r => r.fulfill({ path: require.resolve("peerjs/dist/peerjs.min.js"), contentType: "application/javascript" }));
-    await ctx.addInitScript(() => {
+    await ctx.addInitScript(PEER_PORT => {
       let real;
       Object.defineProperty(window, "Peer", {
         configurable: true,
@@ -19,14 +19,14 @@ const BASE = process.env.BASE || "http://localhost:8765";
           real = class extends P {
             constructor(id, opts) {
               if (typeof id === "object") { opts = id; id = undefined; }
-              const o = { ...(opts || {}), host: "127.0.0.1", port: 9000, path: "/", secure: false };
+              const o = { ...(opts || {}), host: "127.0.0.1", port: PEER_PORT, path: "/", secure: false };
               o.config = { iceServers: [] };
               id === undefined ? super(o) : super(id, o);
             }
           };
         },
       });
-    });
+    }, +process.env.PEER_PORT || 9000);
     const p = await ctx.newPage();
     p.on("pageerror", e => problems.push(name + " pageerror " + e.message));
     p.on("dialog", d => d.accept());
@@ -37,7 +37,7 @@ const BASE = process.env.BASE || "http://localhost:8765";
     return p;
   };
   const codeOf = async P => { await P.waitForFunction(() => /\b[A-Z0-9]{5}\b/.test(document.querySelector("#tt-code")?.textContent || ""), null, { timeout: 30000 }); return (await P.textContent("#tt-code")).match(/[A-Z0-9]{5}/)[0]; };
-  const S = P => P.evaluate(() => JSON.parse(localStorage.getItem("nb-table-v5g")));
+  const S = P => P.evaluate(() => JSON.parse(localStorage.getItem("nb-table-v6a")));
 
   // 1) a player hosts, a second player joins
   const A = await mk("host", "player"), B = await mk("guest", "player"), W = await mk("admin", "admin");
@@ -61,13 +61,13 @@ const BASE = process.env.BASE || "http://localhost:8765";
   await W.waitForTimeout(500);
   expect(await W.locator("#tt-watch").isVisible(), "the watcher sees the Watching badge");
   expect(await W.locator("#tt-switch").isVisible(), "the watcher can switch tables");
-  expect(await W.locator("#tt-auto").isDisabled(), "Auto Setup is off while watching");
-  const hostLog = await A.evaluate(() => JSON.parse(localStorage.getItem("nb-table-v5g")).log.map(l => l.m).join(" | "));
+  expect(await W.locator("#tt-auto").isDisabled() && (await W.locator("#tt-endturn").isHidden() || await W.locator("#tt-endturn").isDisabled()), "Auto Setup and Auto End Turn are off while watching");
+  const hostLog = await A.evaluate(() => JSON.parse(localStorage.getItem("nb-table-v6a")).log.map(l => l.m).join(" | "));
   expect(/is watching|開始觀戰/.test(hostLog), "the table's log says someone is watching");
   const before = (await S(A)).rev;
   await W.click("#tt-fit"); await W.click('.zoombtn[data-zoom="ledger"]');
   await W.dblclick('.stack[data-stack="deck"]');
-  await W.click('.tcell[data-track="light"][data-val="7"]');
+  await W.click('.tcell[data-track="crack"][data-val="1"]');
   await A.waitForTimeout(800);
   expect((await S(A)).rev === before, "the watcher's clicks change nothing at the table");
   await W.click('#tt-seats [data-seat="1"]');
@@ -75,9 +75,9 @@ const BASE = process.env.BASE || "http://localhost:8765";
   expect((await W.textContent("#tt-hand .hand-title")).includes("Bea"), "and sees Bea's hand");
   // the players' moves reach the watcher
   await A.click("#tt-fit"); await A.click('.zoombtn[data-zoom="ledger"]');
-  await A.click('.tcell[data-track="light"][data-val="5"]');
+  await A.click('.tcell[data-track="crack"][data-val="2"]');
   await W.waitForTimeout(1200);
-  expect(/5$/.test(await W.evaluate(() => document.querySelector('.tmarker[data-track="light"]').title)), "the watcher sees the host's move");
+  expect(/2$/.test(await W.evaluate(() => document.querySelector('.tmarker[data-track="crack"]').title)), "the watcher sees the host's move");
 
   // 4) voice: everyone at the table is in voice from the start and hears the others; each switches their own
   //    microphone on and off whenever they like (players and the watcher alike)
@@ -122,14 +122,14 @@ const BASE = process.env.BASE || "http://localhost:8765";
   expect(sw.names[0] === "Cid" && sw.online[0] && !sw.online[1], "the first player to join takes seat 1 (the host has no seat)");
   const rev0 = sw.rev;
   await W.click("#tt-fit"); await W.click('.zoombtn[data-zoom="ledger"]');
-  await W.click('.tcell[data-track="light"][data-val="3"]');
+  await W.click('.tcell[data-track="crack"][data-val="1"]');
   expect((await S(W)).rev === rev0, "the host without a seat cannot move anything");
   await W.click('#tt-seats [data-seat="1"]');   // the empty seat: confirm standing in (the dialog is accepted)
   await W.waitForTimeout(300);
   expect((await W.textContent("#tt-watch")).match(/Playing for|代打/), "the host stands in for the empty seat");
-  await W.click('.tcell[data-track="light"][data-val="3"]');
+  await W.click('.tcell[data-track="crack"][data-val="1"]');
   await C.waitForTimeout(1200);
-  expect(/3$/.test(await C.evaluate(() => document.querySelector('.tmarker[data-track="light"]').title)), "a move made standing in reaches the player");
+  expect(/1$/.test(await C.evaluate(() => document.querySelector('.tmarker[data-track="crack"]').title)), "a move made standing in reaches the player");
   // the switch-table list, from a watcher's seat
   const liveNow = await W.evaluate(async () => (await (await fetch("/api/live")).json()).live.map(t => t.code));
   expect(liveNow.includes(code) && liveNow.includes(code2), "both tables are listed as live: " + liveNow.join(","));
