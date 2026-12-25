@@ -1,6 +1,6 @@
 // Phase 3: interactions on a 2-player table. Each check names the behaviour it expects.
 module.exports = async (page, setStage, note, BASE) => {
-  const S = () => page.evaluate(() => JSON.parse(localStorage.getItem("nb-table-v5g")));
+  const S = () => page.evaluate(() => JSON.parse(localStorage.getItem("nb-table-v6a")));
   const center = async sel => { const b = await page.locator(sel).first().boundingBox(); if (!b) throw new Error("no box " + sel); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
   const dragTo = async (from, to, opts = {}) => {
     await page.mouse.move(from.x, from.y); await page.mouse.down();
@@ -63,9 +63,9 @@ module.exports = async (page, setStage, note, BASE) => {
   // a new game's Book opens on the prologue; the players turn to chapter 1 themselves
   expect(await page.locator("#tt-book .prologue p").count() >= 3, "the Book opens on the prologue");
   await page.click("#tt-book .pnext");
-  expect(await page.locator("#tt-book .prologue").count() === 0 && await page.locator("#tt-book .node.mem").count() > 0, "the prologue's button turns to chapter 1");
+  expect(await page.locator("#tt-book .prologue").count() === 0 && await page.locator("#tt-book .slotbox:not(.gold)").count() > 0, "the prologue's button turns to chapter 1");
   const hid = await page.getAttribute("#tt-hand [data-hid] >> nth=0", "data-hid");
-  await dragTo(await center("#tt-hand [data-hid] >> nth=0"), await center("#tt-book .node.mem >> nth=0"));
+  await dragTo(await center("#tt-hand [data-hid] >> nth=0"), await center("#tt-book .slotbox:not(.gold) >> nth=0"));
   s1 = await S();
   expect(s1.where[hid] === "t" && s1.items[hid].pg === 0, "card on a page slot belongs to page 0 (pg " + s1.items[hid].pg + ")");
   // d) flipping to chapter 2 hides it; back shows it
@@ -133,10 +133,11 @@ module.exports = async (page, setStage, note, BASE) => {
   // i) tracks: click a cell, drag the marker
   stage("p3 tracks");
   await zoomClick('.zoombtn[data-zoom="ledger"]');
-  await page.click('.tcell[data-track="light"][data-val="5"]');
-  s1 = await S(); expect(s1.tracks.light === 5, "click Light 5");
+  await page.click('.tcell[data-track="crack"][data-val="1"]');
+  s1 = await S(); expect(s1.tracks.crack === 1, "click Cracks 1");
+  await page.waitForTimeout(400);   // the marker glides there
   await dragTo(await center('.tmarker[data-track="crack"]'), await center('.tcell[data-track="crack"][data-val="2"]'));
-  s1 = await S(); expect(s1.tracks.crack === 2, "drag Fractures to 2 (" + s1.tracks.crack + ")");
+  s1 = await S(); expect(s1.tracks.crack === 2, "drag Cracks to 2 (" + s1.tracks.crack + ")");
   await zoomClick('.zoombtn[data-zoom="loom"]');
   await dragTo(await center('.tmarker[data-track="knot1"]'), await center('.tcell[data-track="knot1"][data-val="6"]'));
   s1 = await S(); expect(s1.tracks.knot1 === 6, "drag knot1 to 6");
@@ -190,27 +191,18 @@ module.exports = async (page, setStage, note, BASE) => {
     expect((await page.$$eval("#tt-drawer mark.rqm", m => m.length)) === 0, "clearing the search takes the highlights away");
   }
   await page.click("#tt-rules");
-  // the Loom: one track per thread (0-10); the Scar marker stands on the threshold and moves left with each Scar
+  // the Loom: one knot track per thread, 0-7; the 7th knot is marked as the limit
   await zoomClick('.zoombtn[data-zoom="loom"]');
-  expect((await page.$$('.tcell[data-track="knot0"]')).length === 11, "the knot track runs 0-10");
-  {   // drag the Scar marker one cell left: one Scar, the threshold drops by one
-    const st0 = await S(), thr = st0.players === 1 ? 10 : 7;
-    expect(await page.locator(`.tcell[data-track="knot2"][data-val="${thr}"]`).evaluate(e => e.classList.contains("scarcell") && /傷疤0|Scar 0/.test(e.textContent)), "the threshold cell is pale red and says Scar 0");
-    await dragTo(await center('.tmarker[data-track="scar2"]'), await center(`.tcell[data-track="knot2"][data-val="${thr - 1}"]`));
-    const st = await S(), sm = await page.locator('.tmarker[data-track="scar2"]').boundingBox(), c = await page.locator(`.tcell[data-track="knot2"][data-val="${thr - 1}"]`).boundingBox();
-    expect(st.tracks.scar2 === 1 && Math.abs(sm.x + sm.width / 2 - (c.x + c.width / 2)) < 3 && Math.abs(sm.y + sm.height / 2 - (c.y + c.height / 2)) < 3, "one Scar: the Scar marker sits in the next cell down, the new threshold");
-    await dragTo(await center('.tmarker[data-track="scar2"]'), await center(`.tcell[data-track="knot2"][data-val="${thr}"]`));
-  }
-  // the Ledger: the forgotten track is moved by hand, like Light
+  expect((await page.$$('.tcell[data-track="knot0"]')).length === 8, "the knot track runs 0-7");
+  expect(await page.locator('.tcell[data-track="knot2"][data-val="7"]').evaluate(e => e.classList.contains("lim")), "the 7th knot is marked as the limit");
+  // the Ledger: the forgotten marker always stands on the number of cards in the forgotten pile
   await zoomClick('.zoombtn[data-zoom="ledger"]');
-  await page.click('.tcell[data-track="forgot"][data-val="3"]'); await page.waitForTimeout(400);   // the marker glides there
+  await dragTo(await center('.stack[data-stack="deck"]'), await center('.stack[data-stack="forgot"]')); await page.waitForTimeout(400);
   {
-    const st = await S(), m = await page.locator('.tmarker[data-track="forgot"]').boundingBox(), c = await page.locator('.tcell[data-track="forgot"][data-val="3"]').boundingBox();
-    expect(st.tracks.forgot === 3 && Math.abs(m.x + m.width / 2 - (c.x + c.width / 2)) < 3, `a click on the forgotten track moves its marker there (${st.tracks.forgot}, ${Math.round(m.x + m.width / 2)} vs ${Math.round(c.x + c.width / 2)})`);
-    await dragTo(await center('.tmarker[data-track="forgot"]'), await center('.tcell[data-track="forgot"][data-val="5"]'));
-    expect((await S()).tracks.forgot === 5, "the forgotten marker can be dragged");
+    const n = (await S()).stacks.forgot.items.length, m = await page.locator('.tmarker[data-track="forgot"]').boundingBox(), c = await page.locator(".cell.fcell").nth(n).boundingBox();
+    expect(n === 1, "a card goes to the forgotten pile");
+    expect(Math.abs(m.x + m.width / 2 - (c.x + c.width / 2)) < 3, "the forgotten marker follows the pile");
   }
-  await page.click('.tcell[data-track="forgot"][data-val="0"]');
   await page.click("#tt-log"); expect((await page.$$("#tt-drawer .log li")).length > 5, "log lists moves"); await page.click("#tt-log");
 
   // l) shift-drag a stack moves it; undo puts it back
@@ -221,46 +213,31 @@ module.exports = async (page, setStage, note, BASE) => {
   await page.keyboard.down("Shift"); await dragTo(dc, { x: dc.x + 80, y: dc.y + 10 }); await page.keyboard.up("Shift");
   s1 = await S(); expect(s1.stacks.discard.x !== s0.stacks.discard.x, "shift-drag moves the pile");
 
-  // l2) each player's front at the edge of the table: commissions dealt face down; my commission shows its face only to me
+  // l2) each player's front at the edge of the table: the wave marker and the titles
   stage("p3 fronts");
   await zoomClick('.zoombtn[data-zoom="supply"]');
-  await page.click('.stack[data-stack="bin_push"]', { button: "right" });
+  await page.click('.stack[data-stack="bin_wave"]', { button: "right" });
   await page.click("#tt-ctx button >> text=每人 1 個到各自的區域");
-  await zoomClick('.zoombtn[data-zoom="landing"]');
-  await page.click('.stack[data-stack="comm"]', { button: "right" });
-  await page.click("#tt-ctx button >> text=每人發 1 張到各自的區域");
   s1 = await S();
-  const myComm = s1.areas[0].find(id => s1.items[id].ck?.startsWith("comm:"));
-  const theirComm = s1.areas[1].find(id => s1.items[id].ck?.startsWith("comm:"));
-  expect(s1.areas.every(a => a.some(id => s1.items[id].ck?.startsWith("comm:"))), "every front got a commission");
-  expect(myComm && s1.items[myComm].face === 0, "the commission lies face down");
-  expect(!(await page.getAttribute(`[data-aid="${myComm}"]`, "class")).includes(" back"), "I see my own commission's face");
-  expect((await page.getAttribute(`[data-aid="${theirComm}"]`, "class")).includes(" back"), "I see only the back of theirs");
+  const waves = s1.areas.map(a => a.find(id => s1.items[id].tk === "wave"));
+  expect(waves.every(Boolean), "every front got a wave marker");
   expect((await page.textContent('[data-fan="1"]')).includes("1"), "their front shows their hand as card backs");
-  // double-click Push Through on my front: spent, and the seat bar shows it to everyone
-  const pushId = s1.areas[0].find(id => s1.items[id].tk === "push");
+  // double-click my wave marker: used, and the seat bar shows it to everyone
   await zoomClick('.zoombtn[data-zoom="mat0"]');
-  await page.dblclick(`[data-aid="${pushId}"]`);
-  s1 = await S(); expect(s1.items[pushId].face === 0, "double-click spends Push Through");
-  expect(!!(await page.$('#tt-seats [data-seat="0"] .pushused')), "the seat bar shows Push Through spent");
+  await page.dblclick(`[data-aid="${waves[0]}"]`);
+  s1 = await S(); expect(s1.items[waves[0]].face === 0, "double-click uses the wave marker");
+  expect(!!(await page.$('#tt-seats [data-seat="0"] .pushused')), "the seat bar shows the wave marker used");
   // someone else's front cannot be moved from my screen
   await zoomClick('.zoombtn[data-zoom="mat1"]');
-  await dragTo(await center(`[data-aid="${theirComm}"]`), await center("#tt-view"));
-  s1 = await S(); expect(s1.where[theirComm] === "a:1", "another player's commission stays on their front");
-  // a Mantle from its pile onto my front: the seat bar names it
+  await dragTo(await center(`[data-aid="${waves[1]}"]`), await center("#tt-view"));
+  s1 = await S(); expect(s1.where[waves[1]] === "a:1", "another player's wave marker stays on their front");
+  // a title from its pile onto my front: the seat bar names it
   await page.click("#tt-fit");
-  const mantle = (await S()).stacks.mantles.items.slice(-1)[0];
+  const title = (await S()).stacks.titles.items.slice(-1)[0];
   const matBox = await page.locator('.board.mat[data-region="mat0"]').boundingBox();
-  await dragTo(await center('.stack[data-stack="mantles"]'), { x: matBox.x + matBox.width * .5, y: matBox.y + matBox.height * .5 });
-  s1 = await S(); expect(s1.where[mantle] === "a:0", "a Mantle dropped on my front goes there");
-  expect(!!(await page.$('#tt-seats [data-seat="0"] .mbadge')), "the seat bar names my Mantle");
-  // my commission out to the table stays face down; back onto my front
-  await page.click("#tt-fit");
-  await dragTo(await center(`[data-aid="${myComm}"]`), await center('.board[data-region="play"]'));
-  s1 = await S(); expect(s1.where[myComm] === "t" && s1.items[myComm].face === 0, "a commission taken off my front stays face down");
-  const mb0 = await page.locator('.board.mat[data-region="mat0"]').boundingBox();
-  await dragTo(await center(`.piece[data-id="${myComm}"]`), { x: mb0.x + mb0.width * .4, y: mb0.y + mb0.height / 2 });
-  s1 = await S(); expect(s1.where[myComm] === "a:0", "and goes back onto my front");
+  await dragTo(await center('.stack[data-stack="titles"]'), { x: matBox.x + matBox.width * .5, y: matBox.y + matBox.height * .5 });
+  s1 = await S(); expect(s1.where[title] === "a:0", "a title dropped on my front goes there");
+  expect(!!(await page.$('#tt-seats [data-seat="0"] .mbadge')), "the seat bar names my title");
   // a card played from the hand goes to the Play area, labelled with who played it
   await page.click("#tt-fit");
   const playId = (await S()).hands[0][0];
@@ -341,7 +318,7 @@ module.exports = async (page, setStage, note, BASE) => {
   // p) the menu: the tables that help choose a Soul and a difficulty; End the game clears the save
   stage("p3 end game");
   await page.click("#tt-menu"); await page.waitForSelector("#lb-local");
-  expect((await page.$$(".lobby .choose table")).length === 3, "the menu shows the difficulty, set-up and Soul tables");
+  expect((await page.$$(".lobby .choose table")).length === 3, "the menu shows the difficulty, player count and soul tables");
   expect(!!(await page.$("#lb-end")), "End the game sits next to Continue");
   // the menu's top bar: the Rulebook and the Player Aid open in a drawer
   await page.click("#btn-rules"); await page.waitForTimeout(80);

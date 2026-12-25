@@ -89,8 +89,9 @@ tr.picked td { background: rgba(230,211,163,.08); }
 <script type="module">
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const SOULS = { child: "Child of the Last Flame", garland: "The Garland Girl", king: "The King on the Barge", bride: "The Bride Who Stayed Below", open: "Open Crossing" };
-const LANTERNS = { 1: "Gentle", 2: "Standard", 3: "Hard", 4: "Heroic" };
+const SOULS = { child: "Child of the Last Flame", garland: "The Garland Girl", king: "The King on the Barge", bride: "The Bride Who Stayed Below", open: "The Nameless Crossing" };
+const LANTERNS = { 1: "Gentle", 2: "Standard", 3: "Hard", 4: "Heroic" };   // games from before the two V6 difficulties
+const levelName = (table, i) => (table === "v6" ? ["Easy", "Hard"] : ["Gentle", "Standard", "Hard"])[i] || "";
 const MODES = { solo: "Solo", local: "Same screen", online: "Online" };
 const when = iso => new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
 const mins = (a, b) => Math.max(0, (new Date(b) - new Date(a)) / 60000);
@@ -133,8 +134,8 @@ else if (!d.logging) {
   </tbody></table></div>
   <h2 class="sec">Games</h2>
   <p class="note">One row per player's browser. Play time runs from the first move to the last sign of life (sent every five minutes and when the page closes).</p>
-  <div class="scrollx"><table class="log"><thead><tr><th>Started</th><th>Account</th><th>Players</th><th>Mode</th><th>Soul</th><th>Lantern</th><th>Turns</th><th>Play time</th><th>Outcome</th><th>Record</th><th>From</th></tr></thead><tbody>
-    ${S.length ? S.sort((a, b) => b.start.localeCompare(a.start)).map(s => `<tr><td>${when(s.start)}</td><td>${esc(s.user)}</td><td class="names">${esc((s.names || []).join(", "))}</td><td>${esc(MODES[s.mode] || s.mode)}${s.table ? " · " + esc(s.table) : ""}</td><td>${esc(SOULS[s.soul] || s.soul)}</td><td>${esc(LANTERNS[s.lantern] || "")}</td><td>${s.turn || "—"}</td><td>${dur(mins(s.start, s.last))}</td><td>${resCell(s)}</td><td>${s.detail ? `<button type="button" class="view" data-sid="${esc(s.sid)}">View</button> <button type="button" class="view" data-sid="${esc(s.sid)}" data-chron>Chronicle</button>` : `<span class="res-open">—</span>`}</td><td>${esc(place(s))} · ${esc(s.device || "")}</td></tr>`).join("") : `<tr><td class="empty" colspan="11">No games yet.</td></tr>`}
+  <div class="scrollx"><table class="log"><thead><tr><th>Started</th><th>Account</th><th>Players</th><th>Mode</th><th>Soul</th><th>Difficulty</th><th>Turns</th><th>Play time</th><th>Outcome</th><th>Record</th><th>From</th></tr></thead><tbody>
+    ${S.length ? S.sort((a, b) => b.start.localeCompare(a.start)).map(s => `<tr><td>${when(s.start)}</td><td>${esc(s.user)}</td><td class="names">${esc((s.names || []).join(", "))}</td><td>${esc(MODES[s.mode] || s.mode)}${s.table ? " · " + esc(s.table) : ""}</td><td>${esc(SOULS[s.soul] || s.soul)}</td><td>${esc(s.table === "v6" ? levelName("v6", s.lantern - 1) : LANTERNS[s.lantern] || "")}</td><td>${s.turn || "—"}</td><td>${dur(mins(s.start, s.last))}</td><td>${resCell(s)}</td><td>${s.detail ? `<button type="button" class="view" data-sid="${esc(s.sid)}">View</button> <button type="button" class="view" data-sid="${esc(s.sid)}" data-chron>Chronicle</button>` : `<span class="res-open">—</span>`}</td><td>${esc(place(s))} · ${esc(s.device || "")}</td></tr>`).join("") : `<tr><td class="empty" colspan="11">No games yet.</td></tr>`}
   </tbody></table></div>
   <p class="note">View opens the game's record: where it ended and why, the table as it stood, every hand, a line per turn and the whole Chronicle. Chronicle jumps straight to the game's log. The record is saved at every new round and when the game ends, so a game closed part-way still has one, up to its last round. Games from before this record existed have none.</p>
   <section class="game" id="gamebox" hidden></section>
@@ -148,7 +149,6 @@ else if (!d.logging) {
 }
 
 // ---------------------------------------------------------------- live tables: watch a game as it is played
-const LEVELS = ["Gentle", "Standard", "Hard"];
 const ago = iso => { const s = Math.max(0, (Date.now() - new Date(iso)) / 1000); return s < 60 ? "just now" : s < 3600 ? `${Math.floor(s / 60)} min ago` : `${Math.floor(s / 3600)} h ago`; };
 async function refreshLive() {
   let j = null;
@@ -159,9 +159,9 @@ async function refreshLive() {
   else note.textContent = j.live.length ? `${j.live.length} being played · refreshed ${new Date().toLocaleTimeString()}` : `No table is being played right now · refreshed ${new Date().toLocaleTimeString()}`;
   const kept = new Set([...grid.querySelectorAll("[data-endpick]:checked")].map(c => c.dataset.endpick));   // a refresh keeps the ticks
   grid.innerHTML = j.live.map(t => `<div class="livecard">
-    <div class="lc-top"><label class="lc-pick"><input type="checkbox" data-endpick="${esc(t.code)}"${kept.has(t.code) ? " checked" : ""}> <b class="lc-code">${esc(t.code)}</b></label><span>${esc(SOULS[t.soul] || t.soul)} · ${esc(LEVELS[t.level] || "")} · ${t.players}p</span></div>
+    <div class="lc-top"><label class="lc-pick"><input type="checkbox" data-endpick="${esc(t.code)}"${kept.has(t.code) ? " checked" : ""}> <b class="lc-code">${esc(t.code)}</b></label><span>${esc(SOULS[t.soul] || t.soul)} · ${esc(levelName(t.table, t.level))} · ${t.players}p</span></div>
     <div class="lc-names">${(t.names || []).map((n, i) => `<span class="${t.online?.[i] ? "on" : "off"}">${esc(n)}</span>`).join("")}</div>
-    <div class="lc-stats">Chapter ${["I", "II", "III"][t.chapter] || "I"} · Light ${t.light} · Forgotten ${t.forgotten} · Fractures ${t.cracks}${t.watchers ? ` · ${t.watchers} watching` : ""}${t.voice ? ` · ${t.voice} mic on` : ""}${t.watchHost ? " · hosted without playing" : ""}</div>
+    <div class="lc-stats">Chapter ${["I", "II", "III"][t.chapter] || "I"} · Forgotten ${t.forgotten} · Cracks ${t.cracks}${t.watchers ? ` · ${t.watchers} watching` : ""}${t.voice ? ` · ${t.voice} mic on` : ""}${t.watchHost ? " · hosted without playing" : ""}</div>
     <div class="lc-foot"><span class="note">Hosted by ${esc(t.by)} · started ${t.since ? when(t.since) : "—"} · seen ${ago(t.at)}</span><span><button class="endbtn" data-endone="${esc(t.code)}">End</button> <a class="watchbtn" href="/?watch=${encodeURIComponent(t.code)}">Watch</a></span></div>
   </div>`).join("");
   $("#liveacts").hidden = !j.live.length;

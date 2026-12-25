@@ -62,11 +62,11 @@ export async function POST(request) {
   const clip = (v, n) => String(v ?? "").slice(0, n);
   const entry = {
     code, by: user, at: new Date().toISOString(), since: clip(b.since, 30),
-    soul: clip(b.soul, 20), level: Math.max(0, Math.min(2, +b.level || 0)), players: Math.max(1, Math.min(4, +b.players || 1)),
+    soul: clip(b.soul, 20), level: Math.max(0, Math.min(2, +b.level || 0)), table: clip(b.table, 8), players: Math.max(1, Math.min(4, +b.players || 1)),
     names: (Array.isArray(b.names) ? b.names : []).slice(0, 4).map(n => clip(n, 18)),
     online: (Array.isArray(b.online) ? b.online : []).slice(0, 4).map(Boolean),
     watchers: Math.max(0, Math.min(20, +b.watchers || 0)), watchHost: !!b.watchHost, chapter: Math.max(0, Math.min(2, +b.chapter || 0)),
-    light: Math.max(0, Math.min(12, +b.light || 0)), forgotten: Math.max(0, Math.min(40, +b.forgotten || 0)), cracks: Math.max(0, Math.min(5, +b.cracks || 0)),
+    forgotten: Math.max(0, Math.min(40, +b.forgotten || 0)), cracks: Math.max(0, Math.min(5, +b.cracks || 0)),
     voice: Math.max(0, Math.min(24, +b.voice || 0)),
   };
   try {

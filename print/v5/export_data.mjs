@@ -1,16 +1,16 @@
 // Exports every printed card, tile and Book page of Netherbloom V5 in both languages as JSON, from the same data the
-// web table uses (web/public/assets), so the printed game always matches the game online.
+// V5 web table used. That data is kept in print/v5/data: the web table itself has moved on to V6.
 //   node print/v5/export_data.mjs  ->  print/v5/out/data.json
 // The few helpers below are copied from web/public/assets/table.js (card faces); keep them in step with it.
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CARDS, OBL, opText } from "../../web/public/assets/cards.js";
-import { ZH_CARD_NAMES, ZH_BANDS, zhOpText } from "../../web/public/assets/zh.js";
-import { STORY, PULL } from "../../web/public/assets/table-story.js";
-import { STORY_EN } from "../../web/public/assets/table-story-en.js";
+import { CARDS, OBL, opText } from "./data/cards.js";
+import { ZH_CARD_NAMES, ZH_BANDS, zhOpText } from "./data/zh.js";
+import { STORY, PULL } from "./data/table-story.js";
+import { STORY_EN } from "./data/table-story-en.js";
 import { PROLOGUE } from "../../web/public/assets/table-prologue.js";
-import * as D from "../../web/public/assets/table-data.js";
+import * as D from "./data/table-data.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
